@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Analyzer - Fake News & AI Detector</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased h-screen flex overflow-hidden">
+
+    <div id="mobile-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-20 hidden lg:hidden" onclick="toggleSidebar()"></div>
+
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-30 w-72 bg-[#f8f7f4] border-r border-gray-200 transform -translate-x-full lg:relative lg:translate-x-0 transition-transform duration-300 ease-in-out flex flex-col h-full shrink-0">
+        <div class="p-5">
+            <div class="flex items-center gap-3 mb-2">
+                <div class="w-10 h-10 bg-gray-900 rounded-md flex shrink-0 items-center justify-center text-white font-bold text-xs">DYCI</div>
+                <div>
+                    <h1 class="font-bold text-gray-900 leading-tight text-sm">Fake News & AI-Generated Images Detector</h1>
+                    <p class="text-[10px] text-gray-500 uppercase tracking-wide mt-1">Dr. Yanga's Colleges, Inc.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex-1 overflow-y-auto px-3 mt-4">
+            <p class="px-3 text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3">Main Menu</p>
+            <nav class="space-y-1">
+                <a href="#" class="flex items-center gap-3 px-3 py-2.5 text-gray-600 rounded-lg hover:bg-gray-100 font-medium transition">
+                    <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                    New scan
+                </a>
+                
+                <a href="#" class="flex items-center gap-3 px-3 py-2.5 text-gray-600 rounded-lg hover:bg-gray-100 font-medium transition">
+                    <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    Search scan
+                </a>
+
+                <a href="#" class="flex items-center gap-3 px-3 py-2.5 bg-white shadow-sm text-gray-900 rounded-lg font-bold border border-gray-200 transition">
+                    <svg class="w-5 h-5 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                    Image analyzer
+                </a>
+
+                <a href="#" class="flex items-center gap-3 px-3 py-2.5 text-gray-600 rounded-lg hover:bg-gray-100 font-medium transition">
+                    <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    History
+                </a>
+            </nav>
+        </div>
+
+        <div class="p-4 border-t border-gray-200 flex items-center gap-3 bg-[#f8f7f4]">
+            <div class="w-9 h-9 rounded-full bg-gray-900 text-white flex items-center justify-center font-bold text-sm">PC</div>
+            <div>
+                <p class="text-sm font-bold text-gray-900">Pyiah Cruz</p>
+                <p class="text-xs text-gray-500">Student • BSCS</p>
+            </div>
+        </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col h-full overflow-hidden relative bg-white">
+        
+        <header class="lg:hidden flex items-center justify-between px-4 py-3 border-b border-gray-200 bg-white shrink-0">
+            <div class="flex items-center gap-3">
+                <button class="text-gray-500 p-1" onclick="toggleSidebar()">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+                <span class="font-bold text-gray-900 text-sm">Image Analyzer</span>
+            </div>
+        </header>
+
+        <div class="flex-1 overflow-y-auto p-4 md:p-6 lg:p-8">
+            <div class="max-w-6xl mx-auto h-full flex flex-col">
+                
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold text-gray-900">AI Image Detection</h2>
+                    <p class="text-gray-500 text-sm mt-1">Upload a photo, poster, or screenshot to determine if it was generated by Artificial Intelligence.</p>
+                </div>
+
+                <div class="flex flex-col lg:flex-row gap-6 lg:gap-8 flex-1">
+                    
+                    <div class="flex-1 flex flex-col bg-gray-50 rounded-2xl border border-gray-200 overflow-hidden relative">
+                        
+                        <button id="reset-btn" onclick="resetAnalyzer()" class="hidden absolute top-4 right-4 z-10 w-8 h-8 bg-gray-900 text-white rounded-full flex items-center justify-center hover:bg-gray-800 shadow-md transition">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                        </button>
+
+                        <div id="upload-state" class="flex-1 flex flex-col items-center justify-center p-8 border-2 border-dashed border-gray-300 m-4 rounded-xl bg-white hover:bg-gray-50 transition cursor-pointer" onclick="document.getElementById('image-upload').click()">
+                            <svg class="w-12 h-12 text-gray-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+                            <p class="text-base font-semibold text-gray-700">Click to upload image</p>
+                            <p class="text-sm text-gray-400 mt-1">PNG, JPG, WEBP up to 10MB</p>
+                            <input type="file" id="image-upload" accept="image/*" class="hidden" onchange="previewImage(event)">
+                        </div>
+
+                        <div id="preview-state" class="hidden flex-1 p-4 flex items-center justify-center bg-gray-100">
+                            <img id="image-preview" src="" alt="Uploaded preview" class="max-w-full max-h-[500px] object-contain rounded-lg shadow-sm">
+                        </div>
+
+                        <div class="bg-white border-t border-gray-200 p-4 flex justify-between items-center shrink-0">
+                            <span id="file-name" class="text-sm text-gray-500 font-medium truncate max-w-[200px] md:max-w-xs">No image selected</span>
+                            <button id="analyze-btn" disabled onclick="runAnalysis()" class="bg-[#1e293b] disabled:bg-gray-300 disabled:cursor-not-allowed hover:bg-black text-white px-6 py-2.5 rounded-lg text-sm font-bold shadow-md transition flex items-center justify-center gap-2 min-w-[140px]">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                                Analyze Image
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="results-panel" class="w-full lg:w-[400px] xl:w-[450px] shrink-0 flex flex-col gap-4 opacity-0 pointer-events-none transition-opacity duration-500 hidden lg:flex">
+                        
+                        <div class="bg-[#fff1f2] border border-[#fecdd3] rounded-2xl p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-sm">
+                            <h3 class="text-xl font-light text-[#be123c] leading-tight max-w-[200px]">
+                                This image is likely created by AI
+                            </h3>
+                            <div class="bg-[#fecdd3] text-[#be123c] px-4 py-2 rounded-full font-bold text-xl whitespace-nowrap">
+                                99% FAKE
+                            </div>
+                        </div>
+
+                        <div class="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm">
+                            <div class="divide-y divide-gray-100">
+                                
+                                <div class="py-4 flex justify-between items-center">
+                                    <span class="text-gray-600 text-lg">AI Likelihood</span>
+                                    <span class="text-2xl font-bold text-[#be123c]">99%</span>
+                                </div>
+                                
+                                <div class="py-4 flex justify-between items-center">
+                                    <span class="text-gray-600 text-lg">Confidence</span>
+                                    <span class="text-xl font-medium text-[#0f172a]">High</span>
+                                </div>
+                                
+                                <div class="py-4 flex justify-between items-center">
+                                    <span class="text-gray-600 text-lg">Classification</span>
+                                    <span class="text-xl font-medium text-[#be123c]">Fake</span>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Sidebar Toggle
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('mobile-overlay');
+            sidebar.classList.toggle('-translate-x-full');
+            overlay.classList.toggle('hidden');
+        }
+
+        // Image Preview Logic
+        function previewImage(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    // Hide upload state, show preview state
+                    document.getElementById('upload-state').classList.add('hidden');
+                    document.getElementById('preview-state').classList.remove('hidden');
+                    document.getElementById('preview-state').classList.add('flex');
+                    
+                    // Set image source
+                    document.getElementById('image-preview').src = e.target.result;
+                    
+                    // Update footer info and enable button
+                    document.getElementById('file-name').innerText = file.name;
+                    const analyzeBtn = document.getElementById('analyze-btn');
+                    analyzeBtn.disabled = false;
+                    
+                    // Show the reset/close button on the image
+                    document.getElementById('reset-btn').classList.remove('hidden');
+                    
+                    // Ensure results panel is hidden if a new image is uploaded
+                    hideResults();
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Analysis Simulation
+        function runAnalysis() {
+            const btn = document.getElementById('analyze-btn');
+            const originalText = btn.innerHTML;
+            
+            // Set loading state
+            btn.disabled = true;
+            btn.innerHTML = `<svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> <span>Processing...</span>`;
+            
+            setTimeout(() => {
+                // Restore button
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                
+                // Show Results Panel
+                const resultsPanel = document.getElementById('results-panel');
+                resultsPanel.classList.remove('hidden');
+                
+                // Slight delay to allow display:block to render before transitioning opacity
+                setTimeout(() => {
+                    resultsPanel.classList.remove('opacity-0', 'pointer-events-none');
+                }, 50);
+
+            }, 1500); // 1.5 second simulated scan
+        }
+
+        // Reset the interface
+        function resetAnalyzer() {
+            // Reset UI states
+            document.getElementById('upload-state').classList.remove('hidden');
+            document.getElementById('preview-state').classList.add('hidden');
+            document.getElementById('preview-state').classList.remove('flex');
+            document.getElementById('reset-btn').classList.add('hidden');
+            
+            // Clear data
+            document.getElementById('image-upload').value = "";
+            document.getElementById('image-preview').src = "";
+            document.getElementById('file-name').innerText = "No image selected";
+            document.getElementById('analyze-btn').disabled = true;
+            
+            hideResults();
+        }
+
+        function hideResults() {
+            const resultsPanel = document.getElementById('results-panel');
+            resultsPanel.classList.add('opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+                resultsPanel.classList.add('hidden');
+            }, 500); // Wait for transition to finish before display:none
+        }
+    </script>
+</body>
+</html>
